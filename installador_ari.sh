@@ -38,28 +38,6 @@ else
   exit 1
 fi
 
-ALIAS_NAME="xampp"
-ALIAS_COMMAND="sudo /opt/lampp/lampp"
-
-# Detectar shell y archivo de configuración
-if [[ "$SHELL" == */bash ]]; then
-    RC_FILE="$HOME/.bashrc"
-elif [[ "$SHELL" == */zsh ]]; then
-    RC_FILE="$HOME/.zshrc"
-else
-    echo "⚠️ Shell no reconocido. Por favor agrega manualmente el alias a tu archivo de configuración de shell."
-fi
-
-# Verificar si el alias ya existe
-if grep -q "alias $ALIAS_NAME=" "$RC_FILE"; then
-    echo "✔️ Alias '$ALIAS_NAME' ya está definido en $RC_FILE"
-else
-    echo "🔧 Agregando alias '$ALIAS_NAME' → $ALIAS_COMMAND a $RC_FILE"
-    echo "alias $ALIAS_NAME=\"$ALIAS_COMMAND\"" >> "$RC_FILE"
-    echo "✅ Alias agregado. Cargando configuración..."
-    source "$RC_FILE"
-fi
-
 echo "Corrigiendo /etc/hosts para ProFTPD..."
 
 LINE="127.0.0.1   localhost.localdomain localhost"
