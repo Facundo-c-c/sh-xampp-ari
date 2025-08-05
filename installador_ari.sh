@@ -50,5 +50,11 @@ else
     echo "✔️ /etc/hosts ya contiene la entrada necesaria."
 fi
 
+sudo ln -s /opt/lampp/xampp /usr/bin
+
 echo "✅ xammp instalado"
+
+curl -L "https://www.heidisql.com/downloads/releases/HeidiSQL_12.11.1.167.tar.xz" -o ~/apps/HeidiSQL_12.11.1.167.tar.xz 
+
+tar -xf ~/apps/HeidiSQL_12.11.1.167.tar.xz
 
